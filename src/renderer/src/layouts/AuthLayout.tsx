@@ -4,24 +4,13 @@ import { Outlet } from 'react-router-dom'
 export default function AuthLayout(): JSX.Element {
   return (
     <div className="min-h-screen bg-slate-100 flex flex-col relative overflow-hidden">
-      <div className="absolute bottom-0 left-0 right-0 h-1/4 bg-[#1d4ed8]" />
-
-      <div className="absolute left-0 right-0" style={{ bottom: 'calc(25% - 40px)' }}>
-        <svg
-          className="w-full block"
-          style={{ height: '90px' }}
-          viewBox="30 30 160 30"
-          preserveAspectRatio="none"
-        >
-          <defs>
-            <path
-              id="w"
-              d="M -160 40 Q -130.66666666666666 24 -101.33333333333334 40 Q -72 56 -42.66666666666667 40 Q -13.33333333333334 24 15.999999999999993 40 Q 45.33333333333333 56 74.66666666666666 40 Q 103.99999999999999 24 133.33333333333331 40 Q 162.66666666666666 56 192 40 L 192 80 L -160 80 Z"
-            />
-          </defs>
-          <g>
-            <use href="#w" x="48" y="0" fill="#1d4ed8" opacity="1" />
-          </g>
+      <div className="absolute bottom-0 left-0 right-0">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 400" className="w-full block">
+          <path
+            fill="#1d4ed8"
+            fillOpacity="1"
+            d="M0,90L0,133.3C240,501,480,260,720,234.7C960,224,1200,128,1320,80L1440,32L1440,400L1320,400C1200,400,960,400,720,400C480,400,240,400,120,400L0,400Z"
+          />
         </svg>
       </div>
 
