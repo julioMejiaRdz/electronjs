@@ -21,7 +21,7 @@ export async function createAccount(formData: UserRegistrationForm): Promise<str
     if (isAxiosError(error) && error.response) {
       throw new Error(error.response.data.error)
     }
-    return undefined
+    throw error
   }
 }
 
@@ -34,7 +34,7 @@ export async function confirmAccount(formData: ConfirmToken): Promise<string | u
     if (isAxiosError(error) && error.response) {
       throw new Error(error.response.data.error)
     }
-    return undefined
+    throw error
   }
 }
 
@@ -49,7 +49,7 @@ export async function requestConfirmationCode(
     if (isAxiosError(error) && error.response) {
       throw new Error(error.response.data.error)
     }
-    return undefined
+    throw error
   }
 }
 
@@ -68,7 +68,7 @@ export async function login(formData: UserLoginForm): Promise<string | undefined
         throwError()
       }
     }
-    return undefined
+    throw error
   }
 }
 
@@ -81,7 +81,7 @@ export async function forgotPassword(formData: ForgotPasswordForm): Promise<stri
     if (isAxiosError(error) && error.response) {
       throw new Error(error.response.data.error)
     }
-    return undefined
+    throw error
   }
 }
 
@@ -94,7 +94,7 @@ export async function validateToken(formData: ConfirmToken): Promise<string | un
     if (isAxiosError(error) && error.response) {
       throw new Error(error.response.data.error)
     }
-    return undefined
+    throw error
   }
 }
 
@@ -113,7 +113,7 @@ export async function updatePasswordWithToken({
     if (isAxiosError(error) && error.response) {
       throw new Error(error.response.data.error)
     }
-    return undefined
+    throw error
   }
 }
 
@@ -130,7 +130,7 @@ export async function getUser(): Promise<{ name: string; email: string; _id: str
     if (isAxiosError(error) && error.response) {
       throw new Error(error.response.data.error)
     }
-    return undefined
+    throw error
   }
 }
 
@@ -143,6 +143,6 @@ export async function checkPassword(formData: CheckPasswordForm): Promise<string
     if (isAxiosError(error) && error.response) {
       throw new Error(error.response.data.error)
     }
-    return undefined
+    throw error
   }
 }

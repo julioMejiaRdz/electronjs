@@ -8,7 +8,6 @@ import { toast } from 'react-toastify'
 import { JSX, useEffect } from 'react'
 import { EnvelopeIcon, KeyIcon, ArrowRightStartOnRectangleIcon } from '@heroicons/react/24/outline'
 import { BorderBeam } from '@/components/ui/border-beam'
-import { PixelImage } from '@/components/ui/pixel-image'
 import { TextAnimate } from '@/components/ui/text-animate'
 
 export default function LoginView(): JSX.Element {
@@ -145,17 +144,13 @@ export default function LoginView(): JSX.Element {
           {' '}
           <div className="relative text-center text-white space-y-4 px-8 pl-20 w-full py-44 backdrop-blur-2xl">
             <div className="flex justify-center mb-2 bg-white rounded-lg px-4  h-20 p-2 w-auto object-contain drop-shadow-lg">
-              <PixelImage
-                src={`${import.meta.env.BASE_URL}COMPRES.svg`}
-                grid="8x8"
-                grayscaleAnimation={false}
-              />
+              <img src={`${import.meta.env.BASE_URL}COMPRES.svg`} alt="logo compres" />
             </div>
             <TextAnimate
               animation="slideLeft"
               as="h1"
               className="text-3xl font-bold tracking-widest"
-              delay={2}
+              delay={0.5}
             >
               BIENVENIDO!
             </TextAnimate>

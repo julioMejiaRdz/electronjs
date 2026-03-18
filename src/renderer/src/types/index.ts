@@ -218,6 +218,8 @@ export const dashboardProjectSchema = z.array(
     })
 )
 
+export type DashboardProjectData = z.infer<typeof dashboardProjectSchema>
+
 export const editProjectSchema = projectSchema.pick({
   projectName: true,
   clientName: true,

@@ -1,22 +1,43 @@
-import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import { Routes, Route, HashRouter } from 'react-router-dom'
+import AppLayout from '@/layouts/AppLayout'
+import DashboardView from '@/views/DashboardView'
+import CreateProjectView from './views/projects/CreateProjectView'
+import EditProjectView from './views/projects/EditProjectView'
+import ProjectDetailsView from './views/projects/ProjectDetailsView'
 import AuthLayout from './layouts/AuthLayout'
 import LoginView from './views/auth/LoginView'
-import { JSX } from 'react'
-import { ToastContainer } from 'react-toastify'
 import RegisterView from './views/auth/RegisterView'
 import ConfirmAccountView from './views/auth/ConfirmAccountView'
 import RequestNewCodeView from './views/auth/RequestNewCodeView'
 import ForgotPasswordView from './views/auth/ForgotPasswordView'
 import NewPasswordView from './views/auth/NewPasswordView'
-import AppLayout from './layouts/AppLayout'
-import DashboardView from './views/DashboardView'
+import ProjectTeamView from './views/projects/ProjectTeamView'
+import ProfileView from './views/profile/ProfileView'
+import ChangePasswordView from './views/profile/ChangePasswordView'
+import ProfileLayout from './layouts/ProfileLayout'
+import NotFound from './views/404/NotFound'
+import WorkspaceView from './views/workspaces/WorkspaceView'
+import { ToastContainer } from 'react-toastify'
+import ServerError from './views/500/ServerError'
+import NotificationsView from './views/profile/NotificationsView'
+import { JSX } from 'react'
 
 export default function Router(): JSX.Element {
   return (
-    <BrowserRouter>
+    <HashRouter>
       <Routes>
         <Route element={<AppLayout />}>
           <Route path="/" element={<DashboardView />} index />
+          <Route path="/projects/create" element={<CreateProjectView />} />
+          <Route path="/projects/:projectId" element={<ProjectDetailsView />}></Route>
+          <Route path="/projects/:projectId/edit" element={<EditProjectView />}></Route>
+          <Route path="/projects/:projectId/team" element={<ProjectTeamView />}></Route>
+          <Route path="/workspaces" element={<WorkspaceView />}></Route>
+          <Route element={<ProfileLayout />}>
+            <Route path="/profile" element={<ProfileView />}></Route>
+            <Route path="/profile/password" element={<ChangePasswordView />}></Route>
+            <Route path="/profile/notifications" element={<NotificationsView />}></Route>
+          </Route>
         </Route>
         <Route element={<AuthLayout />}>
           <Route path="/auth/login" element={<LoginView />} />
@@ -26,6 +47,10 @@ export default function Router(): JSX.Element {
           <Route path="/auth/forgot-password" element={<ForgotPasswordView />} />
           <Route path="/auth/new-password" element={<NewPasswordView />} />
         </Route>
+        <Route element={<AuthLayout />}>
+          <Route path="/404" element={<NotFound />} />
+          <Route path="/500" element={<ServerError />} />
+        </Route>
       </Routes>
       <ToastContainer
         position="top-right"
@@ -33,6 +58,6 @@ export default function Router(): JSX.Element {
         pauseOnFocusLoss={false}
         theme="light"
       />
-    </BrowserRouter>
+    </HashRouter>
   )
 }

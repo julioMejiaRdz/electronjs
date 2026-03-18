@@ -6,7 +6,7 @@ import {
   ArrowRightStartOnRectangleIcon,
   UserIcon
 } from '@heroicons/react/20/solid'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import type { User } from '../types'
 import { useQueryClient } from '@tanstack/react-query'
 import { getUserAvatarColor } from '@/utils/utils'
@@ -18,10 +18,12 @@ type NavMenuProps = {
 
 export default function NavMenu({ name, id }: NavMenuProps): JSX.Element {
   const queryClient = useQueryClient()
+  const navigate = useNavigate()
   const logout = (): void => {
     localStorage.removeItem('AUTH_TOKEN')
-    queryClient.invalidateQueries({ queryKey: ['user'] })
+    queryClient.removeQueries({ queryKey: ['user'] })
     localStorage.setItem('show_farewell', '1')
+    navigate('/auth/login')
   }
 
   const initials = name
